@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pakar Rekomendasi Latihan Kardio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistem Pakar Rekomendasi Program Latihan Kardio</h1>
+            <p>Weight-Bearing Cardio Exercise Recommendation System</p>
+        </header>
+
+        <main>
+            <div class="form-container">
+                <h2>Input Data Pengguna</h2>
+                <form id="userForm">
+                    <div class="form-group">
+                        <label for="age">Usia:</label>
+                        <input type="number" id="age" name="age" min="15" max="80" required>
+                        <span class="unit">tahun</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">Berat Badan:</label>
+                        <input type="number" id="weight" name="weight" min="30" max="200" required>
+                        <span class="unit">kg</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="height">Tinggi Badan:</label>
+                        <input type="number" id="height" name="height" min="140" max="220" required>
+                        <span class="unit">cm</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Jenis Kelamin:</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Pilih...</option>
+                            <option value="male">Laki-laki</option>
+                            <option value="female">Perempuan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fitnessLevel">Tingkat Kebugaran:</label>
+                        <select id="fitnessLevel" name="fitnessLevel" required>
+                            <option value="">Pilih...</option>
+                            <option value="beginner">Pemula (jarang/tidak pernah olahraga)</option>
+                            <option value="intermediate">Menengah (olahraga 1-3x/minggu)</option>
+                            <option value="advanced">Mahir (olahraga 4+x/minggu)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="healthCondition">Kondisi Kesehatan:</label>
+                        <select id="healthCondition" name="healthCondition" required>
+                            <option value="">Pilih...</option>
+                            <option value="excellent">Sangat Baik</option>
+                            <option value="good">Baik</option>
+                            <option value="fair">Cukup</option>
+                            <option value="poor">Kurang</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goal">Tujuan Latihan:</label>
+                        <select id="goal" name="goal" required>
+                            <option value="">Pilih...</option>
+                            <option value="weightLoss">Menurunkan Berat Badan</option>
+                            <option value="endurance">Meningkatkan Daya Tahan</option>
+                            <option value="strength">Memperkuat Otot</option>
+                            <option value="general">Kesehatan Umum</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timeAvailable">Waktu Tersedia per Sesi:</label>
+                        <select id="timeAvailable" name="timeAvailable" required>
+                            <option value="">Pilih...</option>
+                            <option value="15-30">15-30 menit</option>
+                            <option value="30-45">30-45 menit</option>
+                            <option value="45-60">45-60 menit</option>
+                            <option value="60+">Lebih dari 60 menit</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="submitBtn">Dapatkan Rekomendasi</button>
+                </form>
+            </div>
+
+            <div id="results" class="results-container" style="display: none;">
+                <h2>Rekomendasi Program Latihan Kardio</h2>
+                <div id="recommendationOutput"></div>
+                <div id="inferenceProcess"></div>
+                <button id="resetBtn">Input Data Baru</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Sistem Pakar Latihan Kardio - Metode Forward Chaining</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
